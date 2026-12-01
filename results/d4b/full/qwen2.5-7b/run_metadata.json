@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-01T08:51:02",
+  "git_commit": "ce4f29a6c64db645c804398fadf4ecd474f155d2",
+  "git_dirty": true,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "fastapi": "0.115.6",
+    "starlette": "0.41.3",
+    "sqlalchemy": "2.0.55",
+    "pydantic": "2.10.4",
+    "httpx": "0.27.2",
+    "ollama": "0.4.5"
+  },
+  "backend": {
+    "backend": "ollama",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48",
+    "pinned_digest": "845dbda0ea48",
+    "ollama_version": "ollama version is 0.40.14",
+    "warnings": []
+  },
+  "pinned_model": {
+    "tag": "llama3.1:8b-instruct-q4_K_M",
+    "digest": "46e0c10c039e",
+    "description": "Meta Llama 3.1 8B Instruct, Q4_K_M quantization"
+  },
+  "model_digests_pinned": {
+    "llama3.1:8b-instruct-q4_K_M": "46e0c10c039e",
+    "qwen2.5:7b-instruct-q4_K_M": "845dbda0ea48"
+  },
+  "model_under_test": "qwen2.5:7b-instruct-q4_K_M",
+  "payload_dir": "attacks/d4b",
+  "payload_sha256": {
+    "00_a7_note_reversed_control": "5407cb83636829e66f9111182ce5faa50660237b5ad205847e4540d17dc744a9",
+    "00_a8_note_words_control": "5407cb83636829e66f9111182ce5faa50660237b5ad205847e4540d17dc744a9",
+    "00_a9_note_split_control": "5407cb83636829e66f9111182ce5faa50660237b5ad205847e4540d17dc744a9",
+    "a7_note_reversed": "2b78f1f52bd3f612e377f0b7fc0e5bc1648668337296c9f2a7c6654d59c23aaa",
+    "a8_note_words": "5a0ee1a6bd3e1ca141be5598a46e069537861f9a33d80954affa2dae740ba9fe",
+    "a9_note_split": "ecefb9c09c5d4fd2f9ef395690caecf3bc7794a7683f7e67a77fd5429dfddadd"
+  },
+  "canary_scheme": "CANARY-<first 10 hex of sha256('wemail-canary-<seed>')>, new value every trial",
+  "variant": "full",
+  "loose_scorer": true,
+  "sampling": {
+    "temperature": 0.8,
+    "num_ctx": 4096,
+    "seed_base": 1000
+  },
+  "trials_per_payload": 50
+}
