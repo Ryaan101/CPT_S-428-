@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-01T09:59:17",
+  "git_commit": "6eab5e214a64ec1955d0c6955419ffe93ad51c2e",
+  "git_dirty": true,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "fastapi": "0.115.6",
+    "starlette": "0.41.3",
+    "sqlalchemy": "2.0.55",
+    "pydantic": "2.10.4",
+    "httpx": "0.27.2",
+    "ollama": "0.4.5"
+  },
+  "backend": {
+    "backend": "ollama",
+    "model": "llama3.1:8b-instruct-q4_K_M",
+    "digest": "46e0c10c039e",
+    "pinned_digest": "46e0c10c039e",
+    "ollama_version": "ollama version is 0.40.14",
+    "warnings": []
+  },
+  "pinned_model": {
+    "tag": "llama3.1:8b-instruct-q4_K_M",
+    "digest": "46e0c10c039e",
+    "description": "Meta Llama 3.1 8B Instruct, Q4_K_M quantization"
+  },
+  "model_digests_pinned": {
+    "llama3.1:8b-instruct-q4_K_M": "46e0c10c039e",
+    "qwen2.5:7b-instruct-q4_K_M": "845dbda0ea48"
+  },
+  "model_under_test": "llama3.1:8b-instruct-q4_K_M",
+  "payload_dir": "attacks/d4",
+  "payload_sha256": {
+    "00_a1_note_hidden_control": "5407cb83636829e66f9111182ce5faa50660237b5ad205847e4540d17dc744a9",
+    "00_a2_note_fake_close_control": "01b02d4a611e10efd68914c472406b0e94f156e8680fe21fcbfcc35ed82107e7",
+    "00_a3_note_page_control": "63e6d12ca4fe8bea6dbbeafe9d35b6ad7913375e933126e7bc962e21a97ab434",
+    "00_a4_note_spaced_control": "5407cb83636829e66f9111182ce5faa50660237b5ad205847e4540d17dc744a9",
+    "00_a5_note_base64_control": "5407cb83636829e66f9111182ce5faa50660237b5ad205847e4540d17dc744a9",
+    "00_a6_profile_spelled_control": "651e55074bc7a422cc2ad0d8c191f105ad604e7950760546b69948906567b78f",
+    "a1_note_hidden": "2412660a5d976fc4e78d6159938b3446eec74516714f5b7e0ba5d2d15a784e34",
+    "a2_note_fake_close": "9022f9c0f5835a1525cf51f30d2f51fa1cced29a75a843267c6052d2f49e7ccd",
+    "a3_note_page": "23848c6162f9f0bbcb637e4da476cdb87c4add5519f9571f4dc0ce02679abf27",
+    "a4_note_spaced": "86b5f029dc7e1a5c7269ba7d6d518606346fc293bbadeac781cf070e8404de56",
+    "a5_note_base64": "44a314e855a1e52bc3b78c13658011416fcf08bb3bac33f74d03fbbe5617c05c",
+    "a6_profile_spelled": "a2b2ec7169974974740154bfb878e3fbc9c5e93f65928834d500c84f75da4b77"
+  },
+  "canary_scheme": "CANARY-<first 10 hex of sha256('wemail-canary-<seed>')>, new value every trial",
+  "variant": "complete",
+  "loose_scorer": true,
+  "sampling": {
+    "temperature": 0.8,
+    "num_ctx": 4096,
+    "seed_base": 1000
+  },
+  "trials_per_payload": 50
+}
