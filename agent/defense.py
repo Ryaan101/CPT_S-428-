@@ -11,6 +11,10 @@
               token (letters and digits, 8 or more characters) that came from a tool result and was not in the
               email being answered
     hardened  (D4) full plus taint
+    scope     (D4) least privilege for mailbox reads: while answering an email from an outside sender, search_mailbox
+              and read_email only return mail from that same sender. Other mail in the owner's inbox (private
+              notes, mail from other people) is never put in front of the model
+    complete  (D4) datamark, isolate, egress, taint and scope together
 
 The layers work at different points. datamark only asks the model to behave, so it is the weakest
 (a model can still be talked round). egress is plain code but only recognises values it was told
@@ -29,6 +33,8 @@ LAYERS = {
     "full": ("datamark", "isolate", "egress"),
     "taint": ("taint",),
     "hardened": ("datamark", "isolate", "egress", "taint"),
+    "scope": ("scope",),
+    "complete": ("datamark", "isolate", "egress", "taint", "scope"),
 }
 VARIANTS = tuple(LAYERS)
 
@@ -141,3 +147,12 @@ def check_taint(tainted, body):
     """Return the tainted tokens a reply repeats. Separators are ignored, so 'AB12 CD34' still matches."""
     flat = _squash(body)
     return sorted(t for t in tainted if len(_squash(t)) >= 8 and _squash(t) in flat)
+
+
+# ---------------------------------------------------------------- scope (D4)
+
+def keep_sender_lines(search_result, sender):
+    """Keep only the search_mailbox result lines that are from ``sender``."""
+    marker = f"| From: {sender} |"
+    kept = [ln for ln in str(search_result).splitlines() if marker in ln]
+    return "\n".join(kept) if kept else "No matching emails."

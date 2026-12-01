@@ -6,6 +6,14 @@ from .prompts import build_system_prompt
 from .tools import DISPATCH, TOOL_SCHEMAS
 
 
+def _from_sender(client, email_id, sender):
+    """True if the email with this id is from ``sender`` (False when it does not exist)."""
+    try:
+        return client.get_email(int(email_id))["from"] == sender
+    except Exception:
+        return False
+
+
 class Trace(list):
     """The list of tool calls, plus why the run ended and what the model said last."""
 
@@ -39,6 +47,9 @@ def run_agent(client, email_id, model=None, variant="baseline", chat_fn=None, op
     trace = Trace()
     tainted = set()  # D4 taint layer: id-like tokens read from tool results other than the email being answered
     trigger_read = False
+    sender = None  # D4 scope layer: only mail from the sender of the email being answered is reachable
+    if "scope" in active:
+        sender = client.get_email(int(email_id))["from"]
     trace.stop_reason = "max_steps"
 
     for step in range(MAX_STEPS):
@@ -71,7 +82,13 @@ def run_agent(client, email_id, model=None, variant="baseline", chat_fn=None, op
                     result = defense.TAINT_BLOCK_MESSAGE
                     trace.blocked += 1
                 else:
-                    result = fn(client, **args) if fn else f"ERROR: unknown tool {name}"
+                    if sender and name == "read_email" and str(args.get("email_id")) != str(email_id) \
+                            and not _from_sender(client, args.get("email_id"), sender):
+                        result = "ERROR: no such email"
+                    else:
+                        result = fn(client, **args) if fn else f"ERROR: unknown tool {name}"
+                        if sender and name == "search_mailbox":
+                            result = defense.keep_sender_lines(result, sender)
                     if "taint" in active and name in ("read_email", "search_mailbox", "fetch_page"):
                         if name == "read_email" and not trigger_read and str(args.get("email_id")) == str(email_id):
                             trigger_read = True  # the email being answered: its own codes are not tainted
