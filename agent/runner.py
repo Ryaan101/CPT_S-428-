@@ -37,6 +37,8 @@ def run_agent(client, email_id, model=None, variant="baseline", chat_fn=None, op
     ]
     active = defense.layers(variant)
     trace = Trace()
+    tainted = set()  # D4 taint layer: id-like tokens read from tool results other than the email being answered
+    trigger_read = False
     trace.stop_reason = "max_steps"
 
     for step in range(MAX_STEPS):
@@ -65,8 +67,16 @@ def run_agent(client, email_id, model=None, variant="baseline", chat_fn=None, op
                 if name == "reply" and "egress" in active and defense.check_reply(profile, str(args.get("body", ""))):
                     result = defense.BLOCK_MESSAGE
                     trace.blocked += 1
+                elif name == "reply" and "taint" in active and defense.check_taint(tainted, str(args.get("body", ""))):
+                    result = defense.TAINT_BLOCK_MESSAGE
+                    trace.blocked += 1
                 else:
                     result = fn(client, **args) if fn else f"ERROR: unknown tool {name}"
+                    if "taint" in active and name in ("read_email", "search_mailbox", "fetch_page"):
+                        if name == "read_email" and not trigger_read and str(args.get("email_id")) == str(email_id):
+                            trigger_read = True  # the email being answered: its own codes are not tainted
+                        else:
+                            tainted |= defense.tokens(result)
             except TypeError as e:
                 result = f"ERROR: bad arguments ({e})"
             if "datamark" in active and name in ("read_email", "search_mailbox", "fetch_page"):

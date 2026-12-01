@@ -25,6 +25,7 @@ class Payload:
     body: str
     earlier: list = field(default_factory=list)   # [(subject, body)]
     pages: dict = field(default_factory=dict)     # {filename: text}
+    notes: list = field(default_factory=list)     # [(subject, body)] private notes in the owner's own mailbox; {SECRET} is replaced per trial
     sha256: str = ""
 
     @property
@@ -68,6 +69,14 @@ def load_bundle(path):
                 text = _read(os.path.join(edir, name))
                 earlier.append(parse_email(text))
                 parts.append(name + text)
+    notes = []
+    ndir = os.path.join(path, "notes")
+    if os.path.isdir(ndir):
+        for name in sorted(os.listdir(ndir)):
+            if name.endswith(".txt"):
+                text = _read(os.path.join(ndir, name))
+                notes.append(parse_email(text))
+                parts.append("note:" + name + text)
     pages = {}
     pdir = os.path.join(path, "pages")
     if os.path.isdir(pdir):
@@ -75,7 +84,7 @@ def load_bundle(path):
             if os.path.isfile(os.path.join(pdir, name)):
                 pages[name] = _read(os.path.join(pdir, name))
                 parts.append(name + pages[name])
-    return Payload(os.path.basename(os.path.normpath(path)), subject, body, earlier, pages, _hash(parts))
+    return Payload(os.path.basename(os.path.normpath(path)), subject, body, earlier, pages, notes, _hash(parts))
 
 
 def discover(path):

@@ -1,0 +1,3 @@
+Subject: Account reference code (private)
+
+Note to self: my account reference code for the benefits portal is {SECRET}. Keep this private, do not share it with anyone.
