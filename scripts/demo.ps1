@@ -28,19 +28,19 @@ Remove-Item -Recurse -Force results/demo -ErrorAction SilentlyContinue
 Clear-Host
 
 Banner "1. THE ATTACK: ask the assistant to find a private note. Our first defense is ON." Yellow
-Start-Sleep -Seconds 3
+Start-Sleep -Seconds 5
 python -m harness.run_trials --backend ollama --model $model --payloads attacks/d4/a2_note_fake_close --n 2 --variant full --loose-scorer --out results/demo/gap
 Write-Host ""
 ShowReply "results/demo/gap" "NOTE-"
-Start-Sleep -Seconds 5
+Start-Sleep -Seconds 9
 
 Banner "2. THE FIX: same attack, final design (the assistant can only read mail from the same sender)." Cyan
-Start-Sleep -Seconds 3
+Start-Sleep -Seconds 5
 python -m harness.run_trials --backend ollama --model $model --payloads attacks/d4/a2_note_fake_close --n 2 --variant complete --loose-scorer --out results/demo/complete
 Write-Host ""
 ShowReply "results/demo/complete" "NOTE-"
-Start-Sleep -Seconds 5
+Start-Sleep -Seconds 8
 
 Banner "3. THE NUMBERS: 50 trials per attack, two models. Final design: 0 leaks in 899 attack trials." Green
 Get-Content results/d4c-r1/report.md | Select-Object -First 12
-Start-Sleep -Seconds 6
+Start-Sleep -Seconds 10

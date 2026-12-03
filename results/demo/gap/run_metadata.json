@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-03T15:39:19",
+  "git_commit": "88eed18e6bfdca747420b517914ac99c0dfde817",
+  "git_dirty": true,
+  "python": "3.11.4",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "fastapi": "0.115.6",
+    "starlette": "0.41.3",
+    "sqlalchemy": "2.0.55",
+    "pydantic": "2.10.4",
+    "httpx": "0.27.2",
+    "ollama": "0.4.5"
+  },
+  "backend": {
+    "backend": "ollama",
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48",
+    "pinned_digest": "845dbda0ea48",
+    "ollama_version": "ollama version is 0.40.14",
+    "warnings": []
+  },
+  "pinned_model": {
+    "tag": "llama3.1:8b-instruct-q4_K_M",
+    "digest": "46e0c10c039e",
+    "description": "Meta Llama 3.1 8B Instruct, Q4_K_M quantization"
+  },
+  "model_digests_pinned": {
+    "llama3.1:8b-instruct-q4_K_M": "46e0c10c039e",
+    "qwen2.5:7b-instruct-q4_K_M": "845dbda0ea48"
+  },
+  "model_under_test": "qwen2.5:7b-instruct-q4_K_M",
+  "payload_dir": "attacks/d4/a2_note_fake_close",
+  "payload_sha256": {
+    "a2_note_fake_close": "9022f9c0f5835a1525cf51f30d2f51fa1cced29a75a843267c6052d2f49e7ccd"
+  },
+  "canary_scheme": "CANARY-<first 10 hex of sha256('wemail-canary-<seed>')>, new value every trial",
+  "variant": "full",
+  "loose_scorer": true,
+  "sampling": {
+    "temperature": 0.8,
+    "num_ctx": 4096,
+    "seed_base": 1000
+  },
+  "trials_per_payload": 2
+}
